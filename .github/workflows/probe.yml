@@ -1,0 +1,65 @@
+# Checks toolglot's rules against the LIVE provider APIs every day.
+# Add the keys you have as repository secrets; providers without a key are skipped
+# (Gemini runs with a dummy key: it validates schemas before checking the key).
+# Exit codes from the probe: 0 = rules match, 1 = rule drift, 2 = toolglot's own output was rejected.
+name: Live rules probe
+
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { provider: gemini, model: gemini-2.5-flash, args: "--field parametersJsonSchema", key: GEMINI_API_KEY }
+          - { provider: gemini, model: gemini-2.5-flash, args: "--field parameters", key: GEMINI_API_KEY }
+          - { provider: openai, model: gpt-5-mini, args: "", key: OPENAI_API_KEY }
+          - { provider: openai, model: gpt-5-mini, args: "--strict", key: OPENAI_API_KEY }
+          - { provider: anthropic, model: claude-haiku-4-5, args: "", key: ANTHROPIC_API_KEY }
+          - { provider: anthropic, model: claude-haiku-4-5, args: "--strict", key: ANTHROPIC_API_KEY }
+          - { provider: deepseek, model: deepseek-chat, args: "", key: DEEPSEEK_API_KEY }
+          - { provider: openrouter, model: google/gemini-2.5-flash, args: "", key: OPENROUTER_API_KEY }
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install .
+      - name: probe
+        id: probe
+        run: |
+          if [ -z "${!KEYNAME}" ] && [ "${{ matrix.provider }}" != "gemini" ]; then echo "no key, skipping"; exit 0; fi
+          set +e
+          python -m toolglot.probe --provider ${{ matrix.provider }} --model ${{ matrix.model }} ${{ matrix.args }} --json probe.json
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+        env:
+          KEYNAME: ${{ matrix.key }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: probe-${{ matrix.provider }}-${{ strategy.job-index }}
+          path: probe.json
+          if-no-files-found: ignore
+      - name: open an issue on drift
+        if: steps.probe.outputs.code == '1' || steps.probe.outputs.code == '2'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Rules drift: ${{ matrix.provider }} ${{ matrix.model }} ${{ matrix.args }} ($(date +%F))"
+          body=$(python -c "import json;d=json.load(open('probe.json'));print('\n'.join(f\"- {r['case']}: predicted {r['predicted']}, raw {r['raw']}, fixed {r['fixed']} {r['note']}\" for r in d['rows'] if r['note']))")
+          gh issue create --title "$title" --body "$body" --label rules-drift || gh issue create --title "$title" --body "$body"
