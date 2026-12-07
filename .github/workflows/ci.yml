@@ -19,7 +19,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e ".[dev]"
       - run: ruff check src tests examples
-      - run: pytest -q
+      - run: pytest -q --cov=toolglot --cov-report=term-missing:skip-covered
       - name: examples run offline
         run: for f in examples/*.py; do python "$f" > /dev/null; done
 

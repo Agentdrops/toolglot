@@ -1,0 +1,41 @@
+name: A provider rejected a schema
+description: You got a 400 (or similar) for a tool schema that toolglot fixed, or should have.
+labels: ["rules"]
+body:
+  - type: markdown
+    attributes:
+      value: Remove API keys and anything private from the schema and error before posting.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider, model and endpoint
+      description: e.g. "OpenRouter, google/gemini-3-flash, chat completions" or "Gemini API, parametersJsonSchema"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: toolglot version
+      placeholder: python -c "import toolglot; print(toolglot.__version__)"
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Exact error text
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: schema
+    attributes:
+      label: The schema (smallest one that still fails)
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: call
+    attributes:
+      label: How you called toolglot
+      render: python
+      placeholder: tools, report = toolglot.fix(tools, model="...")

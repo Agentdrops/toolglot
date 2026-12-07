@@ -16,19 +16,27 @@ classifiers = [
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Operating System :: OS Independent",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Software Development :: Libraries",
   "Typing :: Typed",
 ]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "ruff>=0.5", "pydantic>=2"]
+dev = ["pytest>=7", "pytest-cov>=4", "ruff>=0.5", "pydantic>=2"]
 
 [project.scripts]
 toolglot = "toolglot.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Agentdrops/toolglot"
+Source = "https://github.com/Agentdrops/toolglot"
 Issues = "https://github.com/Agentdrops/toolglot/issues"
 Changelog = "https://github.com/Agentdrops/toolglot/blob/main/CHANGELOG.md"
 
