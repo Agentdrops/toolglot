@@ -8,3 +8,6 @@ build/
 .ruff_cache/
 .toolglot/
 probe.json
+.coverage
+coverage.xml
+htmlcov/
