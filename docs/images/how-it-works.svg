@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" role="img" aria-label="How toolglot works: fix() before the request, validate() after the response">
+<title>How toolglot works: fix() before the request, validate() after the response</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8b949e"/></marker></defs>
+<rect width="1280" height="470" rx="18" fill="#0d1117"/>
+<text x="40" y="50" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#a78bfa" font-weight="700" text-anchor="start" letter-spacing="2">REQUEST</text>
+<text x="40" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#a78bfa" font-weight="700" text-anchor="start" letter-spacing="2">RESPONSE</text>
+<rect x="40" y="78" width="250" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="165.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3" font-weight="600" text-anchor="middle" >Your tools</text>
+<text x="165.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >OpenAI · Anthropic · Gemini</text>
+<text x="165.0" y="159.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >MCP · Pydantic · LangChain</text>
+<rect x="360" y="78" width="250" height="92" rx="12" fill="#161b22" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="485.0" y="120.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#a78bfa" font-weight="600" text-anchor="middle" >toolglot.fix()</text>
+<text x="485.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >rewrite → lint own output</text>
+<text x="485.0" y="159.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >model= picks the rule set</text>
+<rect x="680" y="78" width="250" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="805.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3" font-weight="600" text-anchor="middle" >Provider-ready tools</text>
+<text x="805.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >same shape you passed in</text>
+<text x="805.0" y="159.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >unfixable tools withheld</text>
+<rect x="1000" y="78" width="240" height="92" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+<text x="1120.0" y="120.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3" font-weight="600" text-anchor="middle" >LLM API</text>
+<text x="1120.0" y="142.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >no 400 for the whole request</text>
+<line x1="290" y1="124.0" x2="356" y2="124.0" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="610" y1="124.0" x2="676" y2="124.0" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="930" y1="124.0" x2="996" y2="124.0" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="485.0" y1="170" x2="485.0" y2="201" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="360" y="205" width="250" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-dasharray="5 4"/>
+<text x="376" y="231" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#a78bfa" font-weight="600" text-anchor="start" >report</text>
+<circle cx="380" cy="253" r="4" fill="#58a6ff"/>
+<text x="389" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#e6edf3" font-weight="normal" text-anchor="start" >rewritten</text>
+<circle cx="460" cy="253" r="4" fill="#d29922"/>
+<text x="469" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#e6edf3" font-weight="normal" text-anchor="start" >relocated</text>
+<circle cx="540" cy="253" r="4" fill="#3fb950"/>
+<text x="549" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#e6edf3" font-weight="normal" text-anchor="start" >added</text>
+<circle cx="380" cy="277" r="4" fill="#8b949e"/>
+<text x="389" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#e6edf3" font-weight="normal" text-anchor="start" >removed</text>
+<circle cx="460" cy="277" r="4" fill="#f85149"/>
+<text x="469" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#e6edf3" font-weight="normal" text-anchor="start" >withheld</text>
+<rect x="1000" y="360" width="240" height="92" rx="12" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="1120.0" y="402.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#a78bfa" font-weight="600" text-anchor="middle" >tool_call.arguments</text>
+<text x="1120.0" y="424.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >what the model sent back</text>
+<rect x="680" y="360" width="250" height="92" rx="12" fill="#161b22" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="805.0" y="402.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" fill="#a78bfa" font-weight="600" text-anchor="middle" >report.validate()</text>
+<text x="805.0" y="424.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >checks the ORIGINAL schema</text>
+<text x="805.0" y="441.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >drops strict-mode nulls</text>
+<rect x="360" y="360" width="250" height="92" rx="12" fill="#161b22" stroke="#3fb950" stroke-width="1.5"/>
+<text x="485.0" y="402.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3" font-weight="600" text-anchor="middle" >Clean arguments</text>
+<text x="485.0" y="424.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >every relocated rule enforced</text>
+<rect x="40" y="360" width="250" height="92" rx="12" fill="#161b22" stroke="#f85149" stroke-width="1.5"/>
+<text x="165.0" y="402.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" fill="#e6edf3" font-weight="600" text-anchor="middle" >ArgumentsError</text>
+<text x="165.0" y="424.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >"precision: must be &lt;= 10"</text>
+<text x="165.0" y="441.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8b949e" font-weight="normal" text-anchor="middle" >send it back to the model</text>
+<line x1="1120.0" y1="170" x2="1120.0" y2="356" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="1000" y1="406.0" x2="934" y2="406.0" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<line x1="680" y1="406.0" x2="614" y2="406.0" stroke="#8b949e" stroke-width="2" marker-end="url(#ah)"/>
+<path d="M805.0 360 C 805.0 320, 165.0 320, 165.0 356" fill="none" stroke="#f85149" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+<text x="485.0" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#f85149" font-weight="normal" text-anchor="middle" >invalid</text>
+</svg>

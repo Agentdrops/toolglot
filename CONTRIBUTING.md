@@ -2,7 +2,7 @@
 
 ```bash
 pip install -e ".[dev]"
-pytest -q && ruff check src tests examples
+pytest -q && ruff check src tests examples scripts
 ```
 
 ## Adding or changing a rule

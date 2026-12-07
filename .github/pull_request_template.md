@@ -6,6 +6,6 @@
 
 ## Checklist
 
-- [ ] `pytest -q` and `ruff check src tests examples` pass
+- [ ] `pytest -q` and `ruff check src tests examples scripts` pass
 - [ ] New behaviour has a test
 - [ ] `CHANGELOG.md` updated if users will notice

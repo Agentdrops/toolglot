@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="380" viewBox="0 0 1280 380" role="img" aria-label="toolglot: one tool schema, every model">
+<title>toolglot: one tool schema, every model</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1117"/><stop offset="1" stop-color="#1c1535"/></linearGradient><linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#58a6ff"/></linearGradient></defs>
+<rect width="1280" height="380" rx="18" fill="url(#bg)"/>
+<text x="72" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="76" fill="url(#word)" font-weight="800" text-anchor="start" >toolglot</text>
+<text x="76" y="200" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" fill="#e6edf3" font-weight="600" text-anchor="start" >One tool schema, every model.</text>
+<text x="76" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#8b949e" font-weight="normal" text-anchor="start" >Rewrites LLM tool schemas so each provider accepts them,</text>
+<text x="76" y="272" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#8b949e" font-weight="normal" text-anchor="start" >reports every change, and checks the model's arguments</text>
+<text x="76" y="298" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#8b949e" font-weight="normal" text-anchor="start" >against your original schema.</text>
+<text x="76" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#a78bfa" font-weight="normal" text-anchor="start" >zero dependencies  ·  no network calls  ·  Python 3.9+</text>
+<rect x="660" y="140" width="190" height="96" rx="12" fill="#161b22" stroke="#a78bfa" stroke-width="2"/>
+<text x="755.0" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="22" fill="#a78bfa" font-weight="bold" text-anchor="middle" >{ }</text>
+<text x="755.0" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3" font-weight="normal" text-anchor="middle" >your tool schema</text>
+<text x="755.0" y="220" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8b949e" font-weight="normal" text-anchor="middle" >OpenAI · MCP · Pydantic …</text>
+<path d="M850 188.0 C 920 188.0, 910 60.0, 980 60.0" fill="none" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="980" y="40.0" width="210" height="40" rx="20" fill="#161b22" stroke="#30363d"/>
+<circle cx="1002" cy="60.0" r="9" fill="#3fb950"/>
+<path d="M997.5 60.0 l3 3 l6 -6" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1022" y="65.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" >OpenAI</text>
+<path d="M850 188.0 C 920 188.0, 910 112.0, 980 112.0" fill="none" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="980" y="92.0" width="210" height="40" rx="20" fill="#161b22" stroke="#30363d"/>
+<circle cx="1002" cy="112.0" r="9" fill="#3fb950"/>
+<path d="M997.5 112.0 l3 3 l6 -6" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1022" y="117.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" >Claude</text>
+<path d="M850 188.0 C 920 188.0, 910 164.0, 980 164.0" fill="none" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="980" y="144.0" width="210" height="40" rx="20" fill="#161b22" stroke="#30363d"/>
+<circle cx="1002" cy="164.0" r="9" fill="#3fb950"/>
+<path d="M997.5 164.0 l3 3 l6 -6" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1022" y="169.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" >Gemini</text>
+<path d="M850 188.0 C 920 188.0, 910 216.0, 980 216.0" fill="none" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="980" y="196.0" width="210" height="40" rx="20" fill="#161b22" stroke="#30363d"/>
+<circle cx="1002" cy="216.0" r="9" fill="#3fb950"/>
+<path d="M997.5 216.0 l3 3 l6 -6" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1022" y="221.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" >DeepSeek</text>
+<path d="M850 188.0 C 920 188.0, 910 268.0, 980 268.0" fill="none" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="980" y="248.0" width="210" height="40" rx="20" fill="#161b22" stroke="#30363d"/>
+<circle cx="1002" cy="268.0" r="9" fill="#3fb950"/>
+<path d="M997.5 268.0 l3 3 l6 -6" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1022" y="273.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" >Kimi</text>
+<path d="M850 188.0 C 920 188.0, 910 320.0, 980 320.0" fill="none" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="980" y="300.0" width="210" height="40" rx="20" fill="#161b22" stroke="#30363d"/>
+<circle cx="1002" cy="320.0" r="9" fill="#3fb950"/>
+<path d="M997.5 320.0 l3 3 l6 -6" fill="none" stroke="#0d1117" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1022" y="325.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" >llama.cpp</text>
+<text x="755.0" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="14" fill="#a78bfa" font-weight="normal" text-anchor="middle" >toolglot.fix()</text>
+</svg>
