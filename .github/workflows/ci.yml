@@ -14,10 +14,12 @@ jobs:
         python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # uv installs any Python version, including ones the runner image no longer ships (3.9)
+      - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install -e ".[dev]"
+          activate-environment: true
+      - run: uv pip install -e ".[dev]"
       - run: ruff check src tests examples scripts
       - run: pytest -q --cov=toolglot --cov-report=term-missing:skip-covered
       - name: examples run offline
