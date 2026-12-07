@@ -1,7 +1,8 @@
 # Checks toolglot's rules against the LIVE provider APIs every day.
 # Add the keys you have as repository secrets; providers without a key are skipped
 # (Gemini runs with a dummy key: it validates schemas before checking the key).
-# Exit codes from the probe: 0 = rules match, 1 = rule drift, 2 = toolglot's own output was rejected.
+# Exit codes from the probe: 0 = rules match, 1 = rule drift, 2 = toolglot's own output was rejected,
+# 3 = no request reached schema validation (bad key or model); the job fails so it gets noticed.
 name: Live rules probe
 
 on:
@@ -55,6 +56,9 @@ jobs:
           name: probe-${{ matrix.provider }}-${{ strategy.job-index }}
           path: probe.json
           if-no-files-found: ignore
+      - name: fail when the API was not reached
+        if: steps.probe.outputs.code == '3'
+        run: echo "::error::probe could not reach schema validation (check the key and model)" && exit 1
       - name: open an issue on drift
         if: steps.probe.outputs.code == '1' || steps.probe.outputs.code == '2'
         env:

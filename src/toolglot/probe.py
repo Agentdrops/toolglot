@@ -14,6 +14,9 @@ Usage (keys from the environment; nothing is printed or saved)::
     GEMINI_API_KEY=... python -m toolglot.probe --provider gemini --model gemini-2.5-flash
     python -m toolglot.probe --provider anthropic --model claude-haiku-4-5 --strict --json out.json
 
+Exit codes: 0 = rules match, 1 = rule drift, 2 = toolglot's output was rejected,
+3 = no request reached schema validation (bad key, unknown model, network error).
+
 Costs: requests use 1–16 output tokens; rejected requests are normally not billed.
 Gemini validates the schema before the key, so a dummy key often gives a real verdict.
 """
@@ -188,7 +191,13 @@ def main(argv: Optional[List[str]] = None) -> int:
     drift = [r for r in rows if r["note"].startswith("rule-")]
     if bad:
         return 2
-    return 1 if drift else 0
+    if drift:
+        return 1
+    if rows and not any(r["raw"] in ("accepted", "rejected") for r in rows):
+        print(f"no case reached schema validation (first result: {rows[0]['raw']}); check the key and model",
+              file=sys.stderr)
+        return 3
+    return 0
 
 
 if __name__ == "__main__":  # pragma: no cover
