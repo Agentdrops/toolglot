@@ -15,3 +15,5 @@ First release.
 - `toolglot.check()`, `toolglot.explain()`, `toolglot.SchemaWatch`, `toolglot.rules.patch()`.
 - CLI: `toolglot check | fix | explain | targets`.
 - `python -m toolglot.probe` compares the rules against the live APIs, plus a daily GitHub workflow.
+  Exit code 3 means no request reached schema validation (bad key or model).
+- `Report.validate()` raises `KeyError` for an unknown tool name instead of guessing.
