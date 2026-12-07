@@ -123,13 +123,16 @@ class Report:
                 arguments = json.loads(arguments)
             except ValueError as e:
                 raise ArgumentsError(tool, [f"arguments are not valid JSON: {e}"], arguments) from None
-        key = tool if tool in self.originals else (None if None in self.originals else tool)
-        schema = self.originals.get(key)  # type: ignore[arg-type]
-        if schema is None:
-            if len(self.originals) == 1:
-                key, schema = next(iter(self.originals.items()))
-            else:
-                raise KeyError(f"No original schema recorded for tool {tool!r}")
+        if tool in self.originals:
+            key = tool
+        elif None in self.originals:  # a bare schema (no tool name) was fixed
+            key = None
+        elif tool is None and len(self.originals) == 1:
+            key = next(iter(self.originals))
+        else:
+            known = ", ".join(repr(k) for k in self.originals) or "none"
+            raise KeyError(f"No original schema recorded for tool {tool!r} (known: {known})")
+        schema = self.originals[key]
         if drop_nulls:
             arguments = _drop_nulls(arguments, self.optional_props.get(key) or {})
         errors = _validate(arguments, schema)

@@ -136,6 +136,14 @@ def test_report_validate_json_and_errors():
         two.validate("missing", {})
 
 
+def test_report_validate_unknown_tool_name_is_an_error():
+    # a typo must not silently validate against the only recorded tool
+    _, rep = toolglot.fix([{"name": "calc", "input_schema": fx.PYDANTIC_CALC}], model="claude-sonnet-5-5")
+    with pytest.raises(KeyError, match="calc"):
+        rep.validate("clac", {"a": 1, "b": 2, "op": "+"})
+    assert rep.validate(None, {"a": 1, "b": 2, "op": "+"}) == {"a": 1, "b": 2, "op": "+"}
+
+
 def test_anthropic_strict_request_budget():
     props = {f"p{i}": {"type": "string"} for i in range(13)}
     tools = [{"name": f"t{j}", "input_schema": {"type": "object", "properties": props}, "strict": True}
